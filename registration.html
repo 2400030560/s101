@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+</head>
+<body>
+    <h2>Registration Form</h2>
+    <form id="appForm">
+        <!-- Name -->
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" required><br><br>
+        <span id="nameError" style="color:red; display:none;">Please enter your name</span><br>
+
+        <!-- Roll Number -->
+        <label for="roll">Roll Number:</label>
+        <input type="text" id="roll" required><br><br>
+        <span id="rollError" style="color:red; display:none;">Please enter your roll number</span><br>
+
+        <!-- Gender -->
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other
+        <br><br>
+        <span id="genderError" style="color:red; display:none;">Please select a gender</span><br>
+
+        <!-- Address -->
+        <label for="address">Address:</label><br>
+        <textarea id="address" rows="3" required></textarea><br><br>
+        <span id="addressError" style="color:red; display:none;">Please enter your address</span><br>
+
+        <!-- Email -->
+        <label for="email">Email:</label>
+        <input type="email" id="email" required><br><br>
+        <span id="emailError" style="color:red; display:none;">Please enter a valid email</span><br>
+
+        <!-- Phone -->
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" pattern="[0-9]{10}" required><br><br>
+        <span id="phoneError" style="color:red; display:none;">Enter 10-digit phone number</span><br>
+
+        <!-- Submit -->
+        <input type="submit" value="Submit">
+        <p id="successMessage" style="color:green; display:none;">Form submitted successfully!</p>
+    </form>
+
+    <script>
+        document.getElementById("appForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // stop form from submitting
+
+            let valid = true;
+
+            // Name
+            if (document.getElementById("name").value.trim() === "") {
+                document.getElementById("nameError").style.display = "inline";
+                valid = false;
+            } else {
+                document.getElementById("nameError").style.display = "none";
+            }
+
+            // Roll
+            if (document.getElementById("roll").value.trim() === "") {
+                document.getElementById("rollError").style.display = "inline";
+                valid = false;
+            } else {
+                document.getElementById("rollError").style.display = "none";
+            }
+
+            // Gender
+            let genderSelected = document.querySelector('input[name="gender"]:checked');
+            if (!genderSelected) {
+                document.getElementById("genderError").style.display = "inline";
+                valid = false;
+            } else {
+                document.getElementById("genderError").style.display = "none";
+            }
+
+            // Address
+            if (document.getElementById("address").value.trim() === "") {
+                document.getElementById("addressError").style.display = "inline";
+                valid = false;
+            } else {
+                document.getElementById("addressError").style.display = "none";
+            }
+
+            // Email
+            let emailValue = document.getElementById("email").value;
+            if (!emailValue.includes("@") || !emailValue.includes(".")) {
+                document.getElementById("emailError").style.display = "inline";
+                valid = false;
+            } else {
+                document.getElementById("emailError").style.display = "none";
+            }
+
+            // Phone
+            let phoneValue = document.getElementById("phone").value;
+            if (!/^\d{10}$/.test(phoneValue)) {
+                document.getElementById("phoneError").style.display = "inline";
+                valid = false;
+            } else {
+                document.getElementById("phoneError").style.display = "none";
+            }
+
+            // If valid
+            if (valid) {
+                document.getElementById("successMessage").style.display = "block";
+                this.reset(); // clear form
+            } else {
+                document.getElementById("successMessage").style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>
