@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 6px rgba(0,0,0,0.2);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .form-control {
+      margin-bottom: 15px;
+    }
+    .form-control label {
+      display: block;
+      font-weight: bold;
+    }
+    .form-control input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 2px solid #ccc;
+      border-radius: 5px;
+      transition: border-color 0.3s;
+    }
+    .form-control.success input {
+      border-color: green;
+    }
+    .form-control.error input {
+      border-color: red;
+    }
+    .form-control small {
+      color: red;
+      visibility: hidden;
+    }
+    .form-control.error small {
+      visibility: visible;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .success-message {
+      text-align: center;
+      color: green;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="registrationForm">
+    <h2>Register</h2>
+    <div class="form-control">
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" required>
+      <small>Error message</small>
+    </div>
+    <div class="form-control">
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+      <small>Error message</small>
+    </div>
+    <div class="form-control">
+      <label for="password">Password</label>
+      <input type="password" id="password" required>
+      <small>Error message</small>
+    </div>
+    <div class="form-control">
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" required>
+      <small>Error message</small>
+    </div>
+    <button type="submit">Submit</button>
+    <p class="success-message" id="successMsg">Form submitted successfully!</p>
+  </form>
+
+  <script>
+    const form = document.getElementById('registrationForm');
+    const fullname = document.getElementById('fullname');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const phone = document.getElementById('phone');
+    const successMsg = document.getElementById('successMsg');
+
+    function showError(input, message) {
+      const formControl = input.parentElement;
+      formControl.className = 'form-control error';
+      const small = formControl.querySelector('small');
+      small.innerText = message;
+    }
+
+    function showSuccess(input) {
+      const formControl = input.parentElement;
+      formControl.className = 'form-control success';
+    }
+
+    function checkEmail(input) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (re.test(input.value.trim())) {
+        showSuccess(input);
+        return true;
+      } else {
+        showError(input, 'Email is not valid');
+        return false;
+      }
+    }
+
+    function checkPassword(input) {
+      const re = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&]).{6,}$/;
+      if (re.test(input.value.trim())) {
+        showSuccess(input);
+        return true;
+      } else {
+        showError(input, 'Password must be 6+ chars, include number & special char');
+        return false;
+      }
+    }
+
+    function checkPhone(input) {
+      const re = /^[0-9]{10}$/;
+      if (re.test(input.value.trim())) {
+        showSuccess(input);
+        return true;
+      } else {
+        showError(input, 'Phone must be 10 digits');
+        return false;
+      }
+    }
+
+    function checkRequired(inputs) {
+      let isValid = true;
+      inputs.forEach(input => {
+        if (input.value.trim() === '') {
+          showError(input, `${input.previousElementSibling.innerText} is required`);
+          isValid = false;
+        } else {
+          showSuccess(input);
+        }
+      });
+      return isValid;
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      successMsg.style.display = 'none';
+
+      const isRequiredValid = checkRequired([fullname, email, password, phone]);
+      const isEmailValid = checkEmail(email);
+      const isPasswordValid = checkPassword(password);
+      const isPhoneValid = checkPhone(phone);
+
+      if (isRequiredValid && isEmailValid && isPasswordValid && isPhoneValid) {
+        successMsg.style.display = 'block';
+        form.reset();
+        document.querySelectorAll('.form-control').forEach(fc => fc.className = 'form-control');
+      }
+    });
+
+    // Real-time validation
+    email.addEventListener('input', () => checkEmail(email));
+    password.addEventListener('input', () => checkPassword(password));
+    phone.addEventListener('input', () => checkPhone(phone));
+  </script>
+
+</body>
+</html>
