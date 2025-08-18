@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Object from Form</title>
+</head>
+<body>
+    <h2>Enter Student Details</h2>
+
+    <!-- Form -->
+    <form id="studentForm">
+        <label>ID:</label>
+        <input type="text" id="sid" required><br><br>
+
+        <label>Name:</label>
+        <input type="text" id="sname" required><br><br>
+
+        <label>Department:</label>
+        <input type="text" id="sdept" required><br><br>
+
+        <button type="button" onclick="createStudent()">Submit</button>
+    </form>
+
+    <h3>Student Details:</h3>
+    <p id="output"></p>
+
+    <script>
+        function createStudent() {
+            // Read values from form
+            let id = document.getElementById("sid").value;
+            let name = document.getElementById("sname").value;
+            let dept = document.getElementById("sdept").value;
+
+            // Create student object
+            let student = {
+                id: id,
+                name: name,
+                dept: dept
+            };
+
+            // Display object values
+            document.getElementById("output").innerHTML =
+                "ID: " + student.id + "<br>" +
+                "Name: " + student.name + "<br>" +
+                "Department: " + student.dept;
+        }
+    </script>
+</body>
+</html>
